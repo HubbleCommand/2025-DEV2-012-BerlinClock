@@ -1,5 +1,7 @@
 # Berlin Clock
 
+> This branch is a sample on using Repositories in MVVM, albeit a bit strangely
+
 ![Screenshot](images/Screenshot_Berlin_Clock.jpg?raw=true "Screenshot")
 
 This repo contains the Berlin Clock made with Jetpack Compose.

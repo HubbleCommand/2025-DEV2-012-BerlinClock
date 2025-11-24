@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dev2012.berlinclock.R
 import com.dev2012.berlinclock.ui.theme.BerlinClockTheme
+import org.koin.androidx.compose.koinViewModel
 import kotlin.time.ExperimentalTime
 
 
@@ -44,7 +45,7 @@ import kotlin.time.ExperimentalTime
 @Composable
 fun BerlinClockPreview() {
     BerlinClockTheme {
-        BerlinClockView(vm = BerlinClockViewModel())
+        BerlinClockView(vm = BerlinClockViewModel(FakeTimerRepository()))
     }
 }
 
@@ -168,7 +169,7 @@ private fun MinuteRemainderRow(
 
 @Composable
 fun BerlinClockView(
-    vm: BerlinClockViewModel = viewModel<BerlinClockViewModel>()
+    vm: BerlinClockViewModel = koinViewModel<BerlinClockViewModel>()
 ) {
     val seconds by vm.secondsFlow.collectAsState()
     val minutesRemainder by vm.minuteRemainderFlow.collectAsState()
